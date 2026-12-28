@@ -14,8 +14,8 @@ export function Eyebrow({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3", className)}>
-      <span aria-hidden className="h-[2px] w-8 bg-gold" />
-      <span className={cn("eyebrow", tone === "dark" ? "text-gold" : "text-navy/70")}>{children}</span>
+      <span aria-hidden className="h-[2px] w-7 bg-gold transition-all duration-300" />
+      <span className={cn("eyebrow", tone === "dark" ? "text-gold" : "text-navy/75")}>{children}</span>
     </span>
   );
 }
@@ -42,13 +42,18 @@ export function SectionHeading({
   align = "start",
 }: SectionHeadingProps) {
   return (
-    <div className={cn("flex flex-col gap-6", align === "center" && "items-center text-center", className)}>
-      <div className={cn("flex w-full items-end justify-between gap-8", align === "center" && "justify-center")}>
-        <div className={cn("flex flex-col gap-5", align === "center" && "items-center")}>
+    <div className={cn("flex flex-col gap-5", align === "center" && "items-center text-center", className)}>
+      <div
+        className={cn(
+          "flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8",
+          align === "center" && "lg:justify-center",
+        )}
+      >
+        <div className={cn("flex flex-col gap-4", align === "center" && "items-center")}>
           {label ? <Eyebrow tone={tone}>{label}</Eyebrow> : null}
           <h2
             className={cn(
-              "display text-[clamp(1.9rem,1.2rem+2.4vw,3.5rem)]",
+              "display text-[clamp(1.9rem,1.2rem+2.4vw,3.35rem)]",
               tone === "dark" ? "text-white" : "text-navy",
               titleClassName,
             )}
@@ -56,10 +61,10 @@ export function SectionHeading({
             {title}
           </h2>
         </div>
-        {action ? <div className="hidden shrink-0 lg:block">{action}</div> : null}
+        {action ? <div className="shrink-0 self-start lg:self-end">{action}</div> : null}
       </div>
       {body ? (
-        <p className={cn("lede max-w-2xl", tone === "dark" ? "text-white/65" : "text-body")}>{body}</p>
+        <p className={cn("lede max-w-2xl", tone === "dark" ? "text-white/70" : "text-body")}>{body}</p>
       ) : null}
     </div>
   );

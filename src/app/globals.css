@@ -108,7 +108,7 @@
 
   :lang(ar) .display {
     letter-spacing: 0;
-    line-height: 1.22;
+    line-height: 1.36;
     font-weight: 700;
   }
 
@@ -211,5 +211,31 @@
   .grain {
     background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
     background-size: 3px 3px;
+  }
+
+  /* Smooth edge fade for horizontal brand marquee */
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+  }
+
+  /* Subtle architectural blueprint grid for dark surfaces */
+  .arch-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 4rem 4rem;
   }
 }
