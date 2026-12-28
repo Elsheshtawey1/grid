@@ -25,21 +25,30 @@ export function ServicesSection({ locale, dict }: { locale: Locale; dict: Dictio
           }
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
           {pillars.map((pillar, index) => (
             <Reveal key={pillar.id} delay={index * 0.08}>
               <Link
                 href={`${servicesHref}#${pillar.id}`}
-                className="group flex h-full flex-col border-t-2 border-gold bg-navy p-8 text-white transition-colors duration-500 hover:bg-navy-mid lg:p-10"
+                className="group relative flex h-full flex-col justify-between overflow-hidden border border-navy-mid bg-navy p-8 text-white transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/70 hover:bg-navy-mid hover:shadow-[0_18px_40px_rgba(16,43,73,0.16)] lg:p-10"
               >
-                <span className="font-display text-sm font-semibold text-gold" dir="ltr">
-                  {pillar.index}
-                </span>
-                <h3 className="mt-5 text-xl font-semibold lg:text-2xl">{pillar.title[locale]}</h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
-                  {pillar.description[locale]}
-                </p>
-                <span className="mt-8 inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/50 transition-colors duration-300 group-hover:text-gold rtl:tracking-normal">
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gold" />
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-8 w-8 items-center justify-center border border-gold/40 font-display text-xs font-semibold text-gold" dir="ltr">
+                      {pillar.index}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="h-4 w-4 text-white/40 transition-all duration-300 group-hover:text-gold rtl:-scale-x-100"
+                    />
+                  </div>
+                  <h3 className="mt-6 text-xl font-semibold lg:text-2xl">{pillar.title[locale]}</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
+                    {pillar.description[locale]}
+                  </p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors duration-300 group-hover:text-gold rtl:tracking-normal">
                   {dict.nav.services}
                   <ArrowUpRight
                     aria-hidden
@@ -52,38 +61,41 @@ export function ServicesSection({ locale, dict }: { locale: Locale; dict: Dictio
         </div>
 
         <div className="mt-16 lg:mt-20">
-          <div className="flex items-baseline justify-between gap-6">
-            <h3 className="eyebrow text-navy/60">{dict.services.supplyLabel}</h3>
-            <span className="text-[0.6875rem] uppercase tracking-[0.18em] text-body rtl:tracking-normal">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h3 className="eyebrow text-navy/70">{dict.services.supplyLabel}</h3>
+            <span className="text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-body rtl:tracking-normal">
               {dict.services.supplyTitle}
             </span>
           </div>
 
-          <ul className="mt-6 border-t border-line">
+          <ul className="mt-6 divide-y divide-line border border-line bg-white">
             {supplyLines.map((line) => (
               <li key={line.id}>
                 <Link
                   href={`${servicesHref}#${line.id}`}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b border-line py-6 transition-colors duration-300 hover:bg-mist/70 md:grid-cols-[4rem_1fr_auto] md:gap-8 md:px-2"
+                  className="group relative grid grid-cols-[2.75rem_1fr_auto] items-center gap-4 px-5 py-6 transition-colors duration-300 hover:bg-mist/70 md:grid-cols-[4.5rem_1fr_auto] md:gap-8 md:px-7"
                 >
                   <span
-                    className="font-display text-base font-semibold text-navy/25 transition-colors duration-300 group-hover:text-gold md:text-xl"
+                    aria-hidden
+                    className="absolute inset-y-0 start-0 w-[3px] origin-top scale-y-0 bg-gold transition-transform duration-300 group-hover:scale-y-100"
+                  />
+                  <span
+                    className="inline-flex h-10 w-10 items-center justify-center border border-line bg-mist/60 font-display text-sm font-semibold text-navy/60 transition-colors duration-300 group-hover:border-gold group-hover:bg-navy group-hover:text-gold"
                     dir="ltr"
                   >
                     {line.index}
                   </span>
                   <span>
-                    <span className="block text-lg font-semibold text-navy md:text-xl">
+                    <span className="block text-lg font-semibold text-navy transition-colors duration-300 group-hover:text-navy-mid md:text-xl">
                       {line.title[locale]}
                     </span>
                     <span className="mt-1 block text-sm leading-relaxed text-body">
                       {line.description[locale]}
                     </span>
                   </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="h-5 w-5 text-navy/20 transition-all duration-300 group-hover:text-gold rtl:-scale-x-100"
-                  />
+                  <span className="inline-flex h-9 w-9 items-center justify-center border border-transparent text-navy/30 transition-all duration-300 group-hover:border-line group-hover:bg-white group-hover:text-gold">
+                    <ArrowUpRight aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
+                  </span>
                 </Link>
               </li>
             ))}

@@ -28,7 +28,7 @@ export function ProjectsSection({ locale, dict }: { locale: Locale; dict: Dictio
           <ProjectCard project={feature} locale={locale} dict={dict} variant="feature" />
         </Reveal>
 
-        <div className="mt-16 grid gap-10 md:grid-cols-2 lg:mt-20 lg:gap-12">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:gap-8">
           {rest.map((project, index) => (
             <Reveal key={project.id} delay={index * 0.08}>
               <ProjectCard project={project} locale={locale} dict={dict} />

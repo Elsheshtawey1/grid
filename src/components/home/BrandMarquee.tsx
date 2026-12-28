@@ -9,7 +9,7 @@ export function BrandMarquee({ locale, dict }: { locale: Locale; dict: Dictionar
   const copy = dict.home.brands;
 
   return (
-    <section aria-labelledby="brands-heading" className="bg-mist py-20 lg:py-24">
+    <section aria-labelledby="brands-heading" className="border-y border-line bg-mist py-20 lg:py-24">
       <div className="shell">
         <SectionHeading
           label={copy.label}
@@ -23,16 +23,16 @@ export function BrandMarquee({ locale, dict }: { locale: Locale; dict: Dictionar
         />
       </div>
 
-      <div className="marquee mt-12 overflow-hidden">
-        <div className="marquee-track gap-3">
-          <ul className="flex gap-3 pe-3">
+      <div className="marquee marquee-fade mt-12 overflow-hidden py-2">
+        <div className="marquee-track gap-3.5">
+          <ul className="flex gap-3.5 pe-3.5">
             {allBrands.map((brand) => (
               <li key={brand.logo}>
                 <BrandTile brand={brand} />
               </li>
             ))}
           </ul>
-          <ul aria-hidden className="flex gap-3 pe-3">
+          <ul aria-hidden className="flex gap-3.5 pe-3.5 motion-reduce:hidden">
             {allBrands.map((brand) => (
               <li key={`${brand.logo}-clone`}>
                 <BrandTile brand={brand} decorative />
