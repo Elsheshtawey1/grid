@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { MapPin } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -52,14 +53,14 @@ export default async function ProjectsPage({ params }: PageProps) {
               titleClassName="text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)]"
             />
           </div>
-          <div className="lg:col-span-5 lg:pt-14">
+          <div className="lg:col-span-5 lg:pt-12">
             <p className="body-copy max-w-xl text-[0.9375rem] md:text-base">{copy.intro.body}</p>
           </div>
         </div>
       </section>
 
       <section aria-label={dict.nav.projects} className="bg-white pb-20 lg:pb-24">
-        <div className="shell space-y-20 lg:space-y-28">
+        <div className="shell space-y-12 lg:space-y-16">
           {projects.map((project, index) => {
             const details = [
               { label: labels.type, value: project.type[locale] },
@@ -74,15 +75,20 @@ export default async function ProjectsPage({ params }: PageProps) {
               <Reveal key={project.id}>
                 <article
                   id={project.id}
-                  className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14"
+                  className="group relative grid overflow-hidden border border-line bg-white transition-all duration-500 hover:border-navy/25 hover:shadow-[0_20px_50px_rgba(16,43,73,0.08)] lg:grid-cols-12"
                 >
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
+                  />
+
                   <div
                     className={cn(
                       "relative overflow-hidden bg-mist lg:col-span-7",
                       index % 2 === 1 && "lg:order-2",
                     )}
                   >
-                    <div className="relative aspect-4/3">
+                    <div className="relative aspect-4/3 lg:h-full lg:min-h-[25rem] lg:aspect-auto">
                       <Image
                         src={project.image}
                         alt={project.alt[locale]}
@@ -90,25 +96,33 @@ export default async function ProjectsPage({ params }: PageProps) {
                         height={project.imageHeight}
                         priority={index === 0}
                         sizes="(min-width: 1024px) 58vw, 100vw"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
+                      <span
+                        className="absolute bottom-4 start-4 bg-navy/90 px-3 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] text-gold backdrop-blur-sm"
+                        dir="ltr"
+                      >
+                        {String(index + 1).padStart(2, "0")} · {project.year}
+                      </span>
                     </div>
                   </div>
 
-                  <div className={cn("lg:col-span-5", index % 2 === 1 && "lg:order-1")}>
-                    <span className="eyebrow text-gold" dir="ltr">
-                      {project.year}
-                    </span>
-                    <h2 className="display mt-3 text-2xl text-navy lg:text-[2.25rem]">{project.name}</h2>
-                    <p className="mt-2 text-sm text-body">{project.location[locale]}</p>
+                  <div className={cn("flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 lg:p-11", index % 2 === 1 && "lg:order-1")}>
+                    <div>
+                      <p className="flex items-center gap-2 text-xs font-medium text-body">
+                        <MapPin aria-hidden className="h-3.5 w-3.5 shrink-0 text-gold" />
+                        <span>{project.location[locale]}</span>
+                      </p>
+                      <h2 className="display mt-3 text-2xl text-navy lg:text-[2.15rem]">{project.name}</h2>
+                    </div>
 
                     <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-7">
                       {details.map((detail) => (
                         <div key={detail.label}>
-                          <dt className="text-[0.625rem] uppercase tracking-[0.14em] text-body rtl:tracking-normal">
+                          <dt className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-body rtl:tracking-normal">
                             {detail.label}
                           </dt>
-                          <dd className="mt-1.5 text-sm font-medium text-navy">{detail.value}</dd>
+                          <dd className="mt-1.5 text-sm font-semibold text-navy">{detail.value}</dd>
                         </div>
                       ))}
                     </dl>
@@ -119,7 +133,7 @@ export default async function ProjectsPage({ params }: PageProps) {
           })}
         </div>
 
-        <div className="shell mt-16">
+        <div className="shell mt-12">
           <p className="border-t border-line pt-6 text-xs leading-relaxed text-body">{copy.note}</p>
         </div>
       </section>
