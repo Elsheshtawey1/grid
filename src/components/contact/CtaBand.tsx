@@ -11,6 +11,7 @@ export function CtaBand({ locale, dict }: { locale: Locale; dict: Dictionary }) 
 
   return (
     <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-navy text-white">
+      <div aria-hidden className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" />
       <GridLines />
       <div className="shell relative py-20 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
@@ -19,18 +20,18 @@ export function CtaBand({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             <h2 id="cta-heading" className="display mt-6 text-[clamp(2rem,1.3rem+2.9vw,4rem)] text-white">
               {copy.title}
             </h2>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60 md:text-base">{copy.body}</p>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/65 md:text-base">{copy.body}</p>
           </div>
 
-          <div className="lg:col-span-5 lg:justify-self-end">
-            <ul className="space-y-3">
+          <div className="border border-white/12 bg-white/[0.03] p-7 lg:col-span-5 lg:p-8">
+            <ul className="space-y-3.5">
               {site.phones.map((phone) => (
                 <li key={phone.tel}>
                   <a
                     href={telHref(phone.tel)}
-                    className="inline-flex items-center gap-3 text-sm text-white/70 transition-colors duration-300 hover:text-gold"
+                    className="inline-flex items-center gap-3 text-sm text-white/80 transition-colors duration-300 hover:text-gold"
                   >
-                    <Phone aria-hidden className="h-3.5 w-3.5 text-gold" />
+                    <Phone aria-hidden className="h-3.5 w-3.5 shrink-0 text-gold" />
                     <span dir="ltr">{phone.display}</span>
                   </a>
                 </li>
@@ -38,15 +39,15 @@ export function CtaBand({ locale, dict }: { locale: Locale; dict: Dictionary }) 
               <li>
                 <a
                   href={mailHref()}
-                  className="inline-flex items-center gap-3 text-sm text-white/70 transition-colors duration-300 hover:text-gold"
+                  className="inline-flex items-center gap-3 text-sm text-white/80 transition-colors duration-300 hover:text-gold"
                 >
-                  <Mail aria-hidden className="h-3.5 w-3.5 text-gold" />
-                  {site.email}
+                  <Mail aria-hidden className="h-3.5 w-3.5 shrink-0 text-gold" />
+                  <span className="break-all">{site.email}</span>
                 </a>
               </li>
             </ul>
 
-            <ActionLink href={localePath(locale, "/contact")} variant="gold" className="mt-8">
+            <ActionLink href={localePath(locale, "/contact")} variant="gold" className="mt-8 w-full sm:w-auto">
               {dict.cta.requestQuote}
             </ActionLink>
           </div>

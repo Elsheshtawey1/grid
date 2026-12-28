@@ -136,8 +136,10 @@ export function InquiryForm({ dict }: InquiryFormProps) {
 
   const fieldClass = (field: FieldName) =>
     cn(
-      "h-12 w-full border bg-white px-4 text-sm text-navy outline-none transition-colors duration-200 placeholder:text-body/50",
-      errors[field] ? "border-red-500 focus:border-red-600" : "border-line focus:border-navy",
+      "h-12 w-full border bg-white px-4 text-sm text-navy outline-none transition-all duration-200 placeholder:text-body/50",
+      errors[field]
+        ? "border-red-500 focus:border-red-600 focus:ring-2 focus:ring-red-500/15"
+        : "border-line hover:border-navy/30 focus:border-navy focus:ring-2 focus:ring-navy/10",
     );
 
   return (
@@ -263,8 +265,10 @@ export function InquiryForm({ dict }: InquiryFormProps) {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "inquiry-message-error" : undefined}
           className={cn(
-            "w-full resize-y border bg-white px-4 py-3 text-sm leading-relaxed text-navy outline-none transition-colors duration-200 placeholder:text-body/50",
-            errors.message ? "border-red-500 focus:border-red-600" : "border-line focus:border-navy",
+            "w-full resize-y border bg-white px-4 py-3 text-sm leading-relaxed text-navy outline-none transition-all duration-200 placeholder:text-body/50",
+            errors.message
+              ? "border-red-500 focus:border-red-600 focus:ring-2 focus:ring-red-500/15"
+              : "border-line hover:border-navy/30 focus:border-navy focus:ring-2 focus:ring-navy/10",
           )}
         />
         {errors.message ? (
@@ -282,7 +286,7 @@ export function InquiryForm({ dict }: InquiryFormProps) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-12 items-center gap-2.5 bg-navy px-7 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-gold hover:text-navy disabled:cursor-not-allowed disabled:opacity-60 rtl:tracking-normal"
+          className="inline-flex h-12 items-center gap-2.5 bg-navy px-8 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_4px_14px_rgba(16,43,73,0.16)] transition-all duration-300 hover:bg-gold hover:text-navy hover:shadow-[0_6px_20px_rgba(245,180,0,0.25)] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 rtl:tracking-normal"
         >
           {status === "submitting" ? (
             <>

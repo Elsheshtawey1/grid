@@ -3,8 +3,10 @@ import { site, telHref, mailHref, waHref } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/dictionaries";
 
-const cardClass = "flex h-full flex-col border border-line bg-white p-7 lg:p-8";
-const iconWrap = "inline-flex h-10 w-10 items-center justify-center border border-gold/40 text-navy";
+const cardClass =
+  "group relative flex h-full flex-col border border-line bg-white p-7 transition-all duration-300 hover:border-navy/25 hover:shadow-[0_14px_36px_rgba(16,43,73,0.06)] lg:p-8";
+const iconWrap =
+  "inline-flex h-11 w-11 items-center justify-center border border-line bg-mist/70 text-navy transition-colors duration-300 group-hover:border-gold group-hover:bg-navy group-hover:text-gold";
 
 export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const copy = dict.contact;
@@ -12,6 +14,10 @@ export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionar
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <article className={cardClass}>
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right"
+        />
         <span className={iconWrap} aria-hidden>
           <Phone className="h-4 w-4" />
         </span>
@@ -32,6 +38,10 @@ export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionar
       </article>
 
       <article className={cardClass}>
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right"
+        />
         <span className={iconWrap} aria-hidden>
           <Mail className="h-4 w-4" />
         </span>
@@ -46,6 +56,10 @@ export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionar
       </article>
 
       <article className={cardClass}>
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right"
+        />
         <span className={iconWrap} aria-hidden>
           <MessageCircle className="h-4 w-4" />
         </span>
@@ -61,7 +75,7 @@ export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionar
                 className="inline-flex items-center gap-2.5 text-[0.9375rem] font-medium text-navy transition-colors duration-300 hover:text-gold"
               >
                 <span dir="ltr">{phone.display}</span>
-                <span className="text-[0.625rem] uppercase tracking-[0.14em] text-body rtl:tracking-normal">
+                <span className="border border-line bg-mist/60 px-2 py-0.5 text-[0.625rem] uppercase tracking-[0.14em] text-body rtl:tracking-normal">
                   {dict.cta.whatsapp}
                 </span>
               </a>
@@ -72,6 +86,10 @@ export function ContactCards({ locale, dict }: { locale: Locale; dict: Dictionar
       </article>
 
       <article className={cardClass}>
+        <span
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right"
+        />
         <span className={iconWrap} aria-hidden>
           <MapPin className="h-4 w-4" />
         </span>
