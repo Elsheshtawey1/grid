@@ -6,7 +6,7 @@ const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export const site = {
   /** Absolute site origin, used for canonical URLs, hreflang, sitemap and JSON-LD. */
-  url: (rawUrl && rawUrl.length > 0 ? rawUrl : "https://grid-company.com").replace(/\/+$/, ""),
+  url: (rawUrl && rawUrl.length > 0 ? rawUrl : "https://grid-website-seven.vercel.app").replace(/\/+$/, ""),
 
   name: {
     en: "GRID for Contracting and General Supplies",
